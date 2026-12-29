@@ -1,3 +1,12 @@
+---
+title: ShareDL
+emoji: ⬇️
+colorFrom: indigo
+colorTo: pink
+sdk: docker
+app_port: 8000
+---
+
 # ShareDL
 
 Download video **YouTube, TikTok, Instagram, X/Twitter, Facebook** dan 1000+ situs lainnya secara instan lewat tombol **Share** di perangkat apapun.
