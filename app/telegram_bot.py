@@ -107,9 +107,18 @@ async def _process_download(
         await status_msg.edit_text("📤 Mengirim file ke Telegram...")
         with file_path.open("rb") as f:
             if preset == "audio":
-                await message.reply_audio(audio=f, filename=filename)
+                await message.reply_audio(
+                    audio=f, filename=filename, read_timeout=180, write_timeout=180, connect_timeout=30
+                )
             else:
-                await message.reply_video(video=f, filename=filename, supports_streaming=True)
+                await message.reply_video(
+                    video=f,
+                    filename=filename,
+                    supports_streaming=True,
+                    read_timeout=180,
+                    write_timeout=180,
+                    connect_timeout=30,
+                )
 
         await status_msg.delete()
     except DownloadError as exc:
@@ -184,7 +193,14 @@ def main() -> None:
     allowed_users = parse_allowed_users(os.getenv("TELEGRAM_ALLOWED_USER_IDS"))
     local_api_url = os.getenv("TELEGRAM_LOCAL_API_URL", "").strip()
 
-    builder = Application.builder().token(token)
+    builder = (
+        Application.builder()
+        .token(token)
+        .connect_timeout(30.0)
+        .read_timeout(180.0)
+        .write_timeout(180.0)
+        .pool_timeout(30.0)
+    )
     if local_api_url:
         builder = builder.base_url(f"{local_api_url.rstrip('/')}/bot").local_mode(True)
 
