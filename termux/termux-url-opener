@@ -1,0 +1,22 @@
+#!/data/data/com.termux/files/usr/bin/bash
+set -u
+
+SHAREDL_DIR="${SHAREDL_DIR:-$HOME/share-dl}"
+
+if [ ! -d "$SHAREDL_DIR" ]; then
+  echo "Folder ShareDL tidak ditemukan di: $SHAREDL_DIR"
+  read -r -p "Tekan Enter untuk menutup..."
+  exit 1
+fi
+
+cd "$SHAREDL_DIR" || exit 1
+python -m app.cli --interactive "$1"
+STATUS=$?
+
+echo ""
+if [ "$STATUS" -ne 0 ]; then
+  read -r -p "Terjadi error. Tekan Enter untuk menutup..."
+else
+  read -r -p "Tekan Enter untuk menutup..."
+fi
+exit "$STATUS"
